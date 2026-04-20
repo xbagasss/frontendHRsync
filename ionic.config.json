@@ -1,0 +1,7 @@
+{
+  "name": "HrisMobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
