@@ -1,0 +1,92 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="bg-indigo-600 text-white">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="font-bold">Pusat Persetujuan</ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="bg-indigo-600">
+    <ion-segment [(ngModel)]="segment" mode="ios" class="px-4 pb-2">
+      <ion-segment-button value="leaves">
+        <ion-label class="font-bold">Cuti</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="overtimes">
+        <ion-label class="font-bold">Lembur</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding bg-slate-50">
+  <div class="max-w-md mx-auto space-y-4">
+    
+    @if (segment === 'leaves') {
+      <div class="space-y-4">
+        @for (item of pendingLeaves; track item.id) {
+          <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center font-bold text-lg shadow-inner">
+                {{ item.user.name.charAt(0) }}
+              </div>
+              <div class="flex-1">
+                <p class="font-bold text-slate-800 leading-tight">{{ item.user.name }}</p>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{{ item.type }}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Durasi</p>
+                <p class="text-xs font-bold text-indigo-600">3 Hari</p>
+              </div>
+            </div>
+            
+            <div class="bg-slate-50 p-4 rounded-xl text-xs font-medium text-slate-500 italic">
+              "{{ item.reason }}"
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button (click)="onReject('Cuti', item.id)" class="bg-rose-50 text-rose-600 py-3 rounded-xl font-bold text-xs hover:bg-rose-600 hover:text-white transition-all">Tolak</button>
+              <button (click)="onApprove('Cuti', item.id)" class="bg-blue-600 text-white py-3 rounded-xl font-bold text-xs shadow-lg shadow-blue-100 hover:bg-blue-700 transition-all">Setujui</button>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center py-20">
+            <ion-icon name="checkmark-done-circle" class="text-5xl text-slate-200 mb-2"></ion-icon>
+            <p class="text-slate-400 font-medium">Tidak ada pengajuan cuti tertunda.</p>
+          </div>
+        }
+      </div>
+    }
+
+    @if (segment === 'overtimes') {
+      <div class="space-y-4">
+        @for (item of pendingOvertimes; track item.id) {
+          <div class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center font-bold text-lg shadow-inner">
+                {{ item.user.name.charAt(0) }}
+              </div>
+              <div class="flex-1 text-wrap">
+                <p class="font-bold text-slate-800 leading-tight">{{ item.user.name }}</p>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest text-wrap">{{ item.reason }}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Lembur</p>
+                <p class="text-xs font-bold text-amber-600">{{ item.duration }} Jam</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-50">
+              <button (click)="onReject('Lembur', item.id)" class="bg-rose-50 text-rose-600 py-3 rounded-xl font-bold text-xs">Tolak</button>
+              <button (click)="onApprove('Lembur', item.id)" class="bg-blue-600 text-white py-3 rounded-xl font-bold text-xs shadow-lg shadow-blue-100">Setujui</button>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center py-20">
+            <ion-icon name="cafe-outline" class="text-5xl text-slate-200 mb-2"></ion-icon>
+            <p class="text-slate-400 font-medium">Semua lembur sudah diproses.</p>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

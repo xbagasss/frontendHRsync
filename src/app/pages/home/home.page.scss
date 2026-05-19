@@ -1,0 +1,17 @@
+ion-content {
+  --background: #f8fafc;
+}
+
+// Hover effects for menu items
+div[routerLink]:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+  transition: all 0.15s ease;
+}
+
+// Smooth toolbar
+ion-toolbar {
+  --border-style: none;
+  --background: #ffffff;
+  box-shadow: 0 1px 0 #f1f5f9;
+}

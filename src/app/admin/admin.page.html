@@ -1,0 +1,508 @@
+<div class="admin-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo-section">
+      <img src="https://api.dicebear.com/7.x/initials/svg?seed=MJ&backgroundColor=0052cc" alt="Logo">
+      <h1>HRIS Admin</h1>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item" [class.active]="currentView === 'dashboard'" (click)="setView('dashboard')">
+        <ion-icon name="grid"></ion-icon>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'approval'" (click)="setView('approval')">
+        <ion-icon name="shield-checkmark"></ion-icon>
+        <span>Persetujuan</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'employees'" (click)="setView('employees')">
+        <ion-icon name="people"></ion-icon>
+        <span>Karyawan</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'attendance'" (click)="setView('attendance')">
+        <ion-icon name="time"></ion-icon>
+        <span>Kehadiran</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'sales'" (click)="setView('sales')">
+        <ion-icon name="cart"></ion-icon>
+        <span>Penjualan</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'leave'" (click)="setView('leave')">
+        <ion-icon name="calendar"></ion-icon>
+        <span>Cuti</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'overtime'" (click)="setView('overtime')">
+        <ion-icon name="document-text"></ion-icon>
+        <span>Lembur</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'inventory'" (click)="setView('inventory')">
+        <ion-icon name="business"></ion-icon>
+        <span>Layanan</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'finance'" (click)="setView('finance')">
+        <ion-icon name="cash"></ion-icon>
+        <span>Keuangan</span>
+      </div>
+      <div class="nav-item" [class.active]="currentView === 'reports'" (click)="setView('reports')">
+        <ion-icon name="bar-chart"></ion-icon>
+        <span>Laporan</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="nav-item">
+        <ion-icon name="settings"></ion-icon>
+        <span>Pengaturan</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="search-bar">
+        <ion-icon name="search"></ion-icon>
+        <input type="text" [placeholder]="currentView === 'finance' ? 'Cari transaksi...' : 'Cari data karyawan, laporan...'">
+      </div>
+      <div class="user-actions">
+        <ion-button fill="clear" color="dark">
+          <ion-icon slot="icon-only" name="notifications"></ion-icon>
+          <ion-badge color="danger">4</ion-badge>
+        </ion-button>
+        <div class="admin-profile">
+          <ion-avatar>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin" alt="Admin">
+          </ion-avatar>
+          <div class="admin-info">
+            <span class="name">Super Admin</span>
+            <span class="role">HR Manager</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <ion-content>
+      <div class="dashboard-body">
+        
+        <!-- DASHBOARD VIEW -->
+        <ng-container *ngIf="currentView === 'dashboard'">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" size-md="6" size-lg="3" *ngFor="let card of overview">
+                <ion-card class="overview-card" [ngClass]="card.color">
+                  <ion-card-content>
+                    <div class="card-inner">
+                      <div class="card-left">
+                        <p class="card-title">{{ card.title }}</p>
+                        <h2 class="card-value">{{ card.value }}</h2>
+                        <span class="card-trend">{{ card.trend }}</span>
+                      </div>
+                      <div class="card-right">
+                        <div class="icon-circle">
+                          <ion-icon [name]="card.icon"></ion-icon>
+                        </div>
+                      </div>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="12" size-lg="8">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <ion-card-title>Absensi Terbaru</ion-card-title>
+                    <ion-button fill="clear" size="small">Lihat Semua</ion-button>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <table class="custom-table">
+                      <thead>
+                        <tr>
+                          <th>Karyawan</th>
+                          <th>Waktu Masuk</th>
+                          <th>Status</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of recentAttendance">
+                          <td>
+                            <div class="table-user">
+                              <ion-avatar class="mini-avatar">
+                                <img [src]="item.avatar">
+                              </ion-avatar>
+                              <span>{{ item.name }}</span>
+                            </div>
+                          </td>
+                          <td>{{ item.time }}</td>
+                          <td>
+                            <ion-badge [color]="item.status === 'On-time' ? 'success' : 'danger'">
+                              {{ item.status }}
+                            </ion-badge>
+                          </td>
+                          <td>
+                            <ion-button fill="clear" size="small">Detail</ion-button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+
+              <ion-col size="12" size-lg="4">
+                <ion-card class="data-card chart-card">
+                  <ion-card-header>
+                    <ion-card-title>Ringkasan Payroll</ion-card-title>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <div class="simulated-chart">
+                      <div class="bar-group" *ngFor="let h of [40, 70, 55, 90, 65]">
+                        <div class="bar" [style.height.%]="h"></div>
+                      </div>
+                    </div>
+                    <div class="chart-labels">
+                      <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span>
+                    </div>
+                    <div class="chart-total">
+                      <p>Total Pengeluaran Bulan Ini</p>
+                      <h3>Rp 2.140.000.000</h3>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+
+        <!-- FINANCE VIEW -->
+        <ng-container *ngIf="currentView === 'finance'">
+          <ion-grid>
+            <!-- Financial Cards -->
+            <ion-row>
+              <ion-col size="12" size-md="4">
+                <ion-card class="overview-card success">
+                  <ion-card-content>
+                    <div class="card-inner">
+                      <div class="card-left">
+                        <p class="card-title">Total Pemasukan</p>
+                        <h2 class="card-value">{{ financialSummary.income }}</h2>
+                        <span class="card-trend">+12% dari bln lalu</span>
+                      </div>
+                      <div class="card-right">
+                        <div class="icon-circle">
+                          <ion-icon name="trending-up"></ion-icon>
+                        </div>
+                      </div>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-card class="overview-card danger">
+                  <ion-card-content>
+                    <div class="card-inner">
+                      <div class="card-left">
+                        <p class="card-title">Total Pengeluaran</p>
+                        <h2 class="card-value">{{ financialSummary.expense }}</h2>
+                        <span class="card-trend" style="color: #e53e3e;">+5% dari bln lalu</span>
+                      </div>
+                      <div class="card-right">
+                        <div class="icon-circle">
+                          <ion-icon name="trending-down"></ion-icon>
+                        </div>
+                      </div>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+              <ion-col size="12" size-md="4">
+                <ion-card class="overview-card primary">
+                  <ion-card-content>
+                    <div class="card-inner">
+                      <div class="card-left">
+                        <p class="card-title">Saldo Kas & Bank</p>
+                        <h2 class="card-value">{{ financialSummary.balance }}</h2>
+                        <span class="card-trend">Sehat</span>
+                      </div>
+                      <div class="card-right">
+                        <div class="icon-circle">
+                          <ion-icon name="wallet"></ion-icon>
+                        </div>
+                      </div>
+                    </div>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+
+            <ion-row>
+              <ion-col size="12">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                      <ion-card-title>Riwayat Transaksi Keuangan</ion-card-title>
+                      <div style="display: flex; gap: 8px;">
+                        <ion-button fill="outline" size="small" (click)="loadFinancials()">
+                          <ion-icon name="refresh" slot="icon-only"></ion-icon>
+                        </ion-button>
+                        <ion-button fill="solid" size="small" color="primary">
+                          <ion-icon name="add" slot="start"></ion-icon>
+                          Transaksi
+                        </ion-button>
+                      </div>
+                    </div>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <div *ngIf="recentTransactions.length === 0" style="text-align: center; padding: 40px 0;">
+                       <ion-icon name="document-text-outline" style="font-size: 48px; color: #cbd5e1;"></ion-icon>
+                       <p style="color: #94a3b8; font-weight: 500;">Belum ada transaksi tercatat</p>
+                    </div>
+                    <table class="custom-table" *ngIf="recentTransactions.length > 0">
+                      <thead>
+                        <tr>
+                          <th>Tanggal</th>
+                          <th>Deskripsi</th>
+                          <th>Akun Utama</th>
+                          <th>Jumlah</th>
+                          <th>Tipe</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let trx of recentTransactions">
+                          <td>{{ trx.date | date:'dd MMM yyyy' }}</td>
+                          <td style="font-weight: 600; color: #1e293b;">{{ trx.description }}</td>
+                          <td>
+                            <ion-badge color="light" style="font-weight: 600; color: #64748b;">
+                              {{ trx.main_account }}
+                            </ion-badge>
+                          </td>
+                          <td><strong>Rp {{ trx.amount }}</strong></td>
+                          <td>
+                            <ion-badge [color]="trx.type === 'income' ? 'success' : 'danger'">
+                              {{ trx.type === 'income' ? 'Masuk' : 'Keluar' }}
+                            </ion-badge>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+
+        <!-- SERVICES VIEW (Dulu Inventory) -->
+        <ng-container *ngIf="currentView === 'inventory'">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                      <ion-card-title>Daftar Layanan & Paket Jasa</ion-card-title>
+                      <ion-button fill="solid" size="small" color="primary">
+                        <ion-icon name="add" slot="start"></ion-icon>
+                        Tambah Layanan
+                      </ion-button>
+                    </div>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <table class="custom-table">
+                      <thead>
+                        <tr>
+                          <th>Kode</th>
+                          <th>Nama Layanan</th>
+                          <th>Kategori</th>
+                          <th>Harga Standar</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let p of inventoryProducts">
+                          <td><code>{{ p.sku }}</code></td>
+                          <td style="font-weight: 600;">{{ p.name }}</td>
+                          <td>
+                            <ion-badge color="secondary">
+                              Service
+                            </ion-badge>
+                          </td>
+                          <td>Rp {{ p.price | number }}</td>
+                          <td>
+                            <ion-button fill="outline" size="small" color="primary">
+                              <ion-icon name="settings" slot="icon-only"></ion-icon>
+                            </ion-button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+
+        <!-- SALES VIEW -->
+        <ng-container *ngIf="currentView === 'sales'">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                      <ion-card-title>Sales Orders (Pesanan Pelanggan)</ion-card-title>
+                      <ion-button fill="solid" size="small" color="success">
+                        <ion-icon name="add" slot="start"></ion-icon>
+                        Input Penjualan
+                      </ion-button>
+                    </div>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <table class="custom-table">
+                      <thead>
+                        <tr>
+                          <th>No. SO</th>
+                          <th>Pelanggan</th>
+                          <th>Tanggal</th>
+                          <th>Total</th>
+                          <th>Status</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let so of salesOrders">
+                          <td><strong>{{ so.so_number }}</strong></td>
+                          <td>{{ so.customer?.name }}</td>
+                          <td>{{ so.date | date:'dd/MM/yyyy' }}</td>
+                          <td>Rp {{ so.total_amount | number }}</td>
+                          <td>
+                            <ion-badge [color]="so.status === 'confirmed' ? 'success' : 'medium'">
+                              {{ so.status }}
+                            </ion-badge>
+                          </td>
+                          <td>
+                            <ion-button *ngIf="so.status === 'draft'" fill="outline" size="small" color="primary" (click)="confirmSalesOrder(so.id)">
+                              Konfirmasi
+                            </ion-button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+
+        <!-- APPROVAL VIEW -->
+        <ng-container *ngIf="currentView === 'approval'">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <ion-card-title>Persetujuan Pending (Leaves)</ion-card-title>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <table class="custom-table">
+                      <thead>
+                        <tr>
+                          <th>Karyawan</th>
+                          <th>Tipe Cuti</th>
+                          <th>Tanggal</th>
+                          <th>Alasan</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let leave of pendingApprovals.leaves">
+                          <td>{{ leave.user?.name }}</td>
+                          <td>{{ leave.type }}</td>
+                          <td>{{ leave.start_date }} - {{ leave.end_date }}</td>
+                          <td>{{ leave.reason }}</td>
+                          <td>
+                            <ion-button fill="solid" size="small" color="success" (click)="processApproval('leave', leave.id, 'approved')">
+                              Setuju
+                            </ion-button>
+                            <ion-button fill="outline" size="small" color="danger" (click)="processApproval('leave', leave.id, 'rejected')">
+                              Tolak
+                            </ion-button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+
+        <!-- REPORTS VIEW -->
+        <ng-container *ngIf="currentView === 'reports'">
+          <ion-grid>
+            <ion-row>
+              <!-- Top Products -->
+              <ion-col size="12" size-lg="6">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <ion-card-title>Top 5 Produk Terlaris</ion-card-title>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <ion-list lines="full">
+                      <ion-item *ngFor="let item of topProducts">
+                        <ion-label>
+                          <h2 style="font-weight: 700;">{{ item.product?.name }}</h2>
+                          <p>{{ item.total_qty }} Unit Terjual</p>
+                        </ion-label>
+                        <ion-note slot="end" color="primary" style="font-weight: 700;">
+                          Rp {{ item.total_revenue | number }}
+                        </ion-note>
+                      </ion-item>
+                    </ion-list>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+
+              <!-- Cash Flow -->
+              <ion-col size="12" size-lg="6">
+                <ion-card class="data-card">
+                  <ion-card-header>
+                    <ion-card-title>Arus Kas Terkini</ion-card-title>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <table class="custom-table">
+                      <thead>
+                        <tr>
+                          <th>Tanggal</th>
+                          <th>Keterangan</th>
+                          <th>Jumlah</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let entry of cashFlowEntries">
+                          <td>{{ entry.journal?.date | date:'dd/MM' }}</td>
+                          <td>{{ entry.journal?.description }}</td>
+                          <td>
+                            <span [style.color]="entry.debit > 0 ? '#10b981' : '#ef4444'" style="font-weight: 700;">
+                              {{ entry.debit > 0 ? '+' : '-' }} Rp {{ (entry.debit > 0 ? entry.debit : entry.credit) | number }}
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+
+      </div>
+    </ion-content>
+  </main>
+</div>

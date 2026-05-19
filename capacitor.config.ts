@@ -1,9 +1,17 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'HrisMobile',
-  webDir: 'www'
+  appId: 'com.majujaya.hris',
+  appName: 'HRIS MJ',
+  webDir: 'www',
+  server: {
+    androidScheme: 'https'
+  },
+  plugins: {
+    Geolocation: {
+      permissions: ['location']
+    }
+  }
 };
 
 export default config;

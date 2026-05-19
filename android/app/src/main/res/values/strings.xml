@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HRIS MJ</string>
+    <string name="title_activity_main">HRIS MJ</string>
+    <string name="package_name">com.majujaya.hris</string>
+    <string name="custom_url_scheme">com.majujaya.hris</string>
+</resources>

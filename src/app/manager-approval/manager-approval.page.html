@@ -1,0 +1,65 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar mode="md" class="manager-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" icon="chevron-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Persetujuan Tim</ion-title>
+  </ion-toolbar>
+  
+  <div class="pending-banner">
+    <ion-icon name="time-outline"></ion-icon>
+    <span>{{ pendingRequests.length }} Pengajuan Pending</span>
+  </div>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="manager-content">
+  <div class="list-container">
+    <div class="empty-state" *ngIf="pendingRequests.length === 0">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h3>Semua Selesai!</h3>
+      <p>Tidak ada pengajuan pending saat ini.</p>
+    </div>
+
+    <ion-card mode="ios" class="approval-card" *ngFor="let request of pendingRequests">
+      <ion-card-content>
+        <div class="card-header">
+          <ion-avatar>
+            <img [src]="request.avatar" alt="Avatar">
+          </ion-avatar>
+          <div class="user-info">
+            <h4>{{ request.name }}</h4>
+            <ion-badge color="primary">{{ request.type }}</ion-badge>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="label">Durasi</span>
+            <span class="value">{{ request.duration }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Tanggal</span>
+            <span class="value">{{ request.date }}</span>
+          </div>
+          <div class="detail-item full">
+            <span class="label">Alasan</span>
+            <span class="value italic">"{{ request.reason }}"</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <ion-button fill="outline" color="danger" class="btn-reject" (click)="reject(request.id)">
+            <ion-icon slot="start" name="close"></ion-icon>
+            Tolak
+          </ion-button>
+          <ion-button fill="solid" color="success" class="btn-approve" (click)="approve(request.id)">
+            <ion-icon slot="start" name="checkmark"></ion-icon>
+            Setujui
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [duration]="3000" (didDismiss)="setOpen(false)" position="top" class="custom-toast manager-toast"></ion-toast>
+</ion-content>

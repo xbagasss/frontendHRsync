@@ -1,20 +1,110 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="main-container">
+    <!-- Header Greeting -->
+    <div class="header-section">
+      <div class="greeting">
+        <ion-text color="dark">
+          <p class="sub-text">Selamat Pagi,</p>
+          <h1 class="user-name">Budi Santoso</h1>
+        </ion-text>
+      </div>
+      <ion-avatar class="main-avatar">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Budi" />
+      </ion-avatar>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Attendance Card -->
+    <div class="attendance-card">
+      <div class="card-glass">
+        <div class="card-header">
+          <ion-label>
+            <h2>Check-in Hari Ini</h2>
+            <div class="location">
+              <ion-icon name="location" color="primary"></ion-icon>
+              <span>Kantor Pusat - Purwakarta</span>
+            </div>
+          </ion-label>
+        </div>
+        
+        <div class="status-info">
+          <div class="status-dot" [class.success]="isCheckedIn && !isCheckedOut" [class.checkout]="isCheckedOut"></div>
+          <p>
+            <ng-container *ngIf="!isCheckedIn">Belum Absen</ng-container>
+            <ng-container *ngIf="isCheckedIn && !isCheckedOut">Hadir • Check-in: {{ checkInTime }}</ng-container>
+            <ng-container *ngIf="isCheckedOut">Selesai • Pulang: {{ checkOutTime }}</ng-container>
+          </p>
+        </div>
+
+        <div class="selfie-wrap" *ngIf="lastSelfie">
+          <img [src]="'data:image/jpeg;base64,' + lastSelfie" class="selfie-thumb" />
+          <span>Bukti Selfie Terlampir</span>
+        </div>
+
+        <ion-button 
+          expand="block" 
+          [class]="isCheckedIn && !isCheckedOut ? 'pulang-btn' : 'absen-btn'" 
+          (click)="handleAbsen()" 
+          [disabled]="isCheckedOut">
+          <span *ngIf="!isCheckedIn">Absen Masuk</span>
+          <span *ngIf="isCheckedIn && !isCheckedOut">Absen Pulang</span>
+          <span *ngIf="isCheckedOut">Sudah Pulang</span>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+      <div class="stat-item glass">
+        <div class="icon-wrap blue">
+          <ion-icon name="calendar"></ion-icon>
+        </div>
+        <p class="stat-label">Cuti tersisa</p>
+        <p class="stat-value">12 <span>hari</span></p>
+      </div>
+
+      <div class="stat-item glass" routerLink="/overtime" style="cursor: pointer;">
+        <div class="icon-wrap purple">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <p class="stat-label">Lembur</p>
+        <p class="stat-value">8 <span>jam</span></p>
+      </div>
+
+      <div class="stat-item glass wide" routerLink="/salary" style="cursor: pointer;">
+        <div class="icon-wrap green">
+          <ion-icon name="document-text"></ion-icon>
+        </div>
+        <div>
+          <p class="stat-label">Gaji bulan lalu</p>
+          <p class="stat-value">Rp 8.750.000</p>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div class="bottom-nav">
+    <div class="nav-item active" routerLink="/home">
+      <ion-icon name="home"></ion-icon>
+      <span>Home</span>
+    </div>
+    <div class="nav-item" routerLink="/absensi">
+      <ion-icon name="time"></ion-icon>
+      <span>Absen</span>
+    </div>
+    <div class="nav-item" routerLink="/overtime">
+      <ion-icon name="timer-outline"></ion-icon>
+      <span>Lembur</span>
+    </div>
+    <div class="nav-item" routerLink="/leave-request">
+      <ion-icon name="calendar"></ion-icon>
+      <span>Cuti</span>
+    </div>
+    <div class="nav-item" routerLink="/profile">
+      <ion-icon name="person"></ion-icon>
+      <span>Profil</span>
+    </div>
+  </div>
+
+  <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [duration]="3000" (didDismiss)="setOpen(false)" position="top" class="custom-toast"></ion-toast>
 </ion-content>

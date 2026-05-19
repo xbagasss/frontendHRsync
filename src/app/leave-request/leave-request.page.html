@@ -1,0 +1,133 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar mode="md">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" [icon]="'chevron-back'"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manajemen Cuti</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="currentView" mode="ios">
+      <ion-segment-button value="request">
+        <ion-label>Pengajuan</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="history">
+        <ion-label>Riwayat</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- VIEW: REQUEST FORM -->
+  <div class="form-container" *ngIf="currentView === 'request'">
+    <div class="form-card animate-slide-up">
+      <div class="card-title-wrap">
+        <h3>Formulir Cuti</h3>
+        <p>Silakan isi detail pengajuan Anda</p>
+      </div>
+
+      <div class="input-group">
+        <ion-label class="field-label">Jenis Keperluan</ion-label>
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+          <ion-select [(ngModel)]="leaveType" interface="popover" placeholder="Pilih Jenis Cuti">
+            <ion-select-option value="tahunan">Cuti Tahunan</ion-select-option>
+            <ion-select-option value="sakit">Izin Sakit</ion-select-option>
+            <ion-select-option value="penting">Cuti Alasan Penting</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <div class="date-row">
+        <div class="input-group">
+          <ion-label class="field-label">Mulai</ion-label>
+          <div class="dt-trigger-wrap">
+            <ion-datetime-button datetime="start-date" class="custom-dt-btn"></ion-datetime-button>
+          </div>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="start-date" presentation="date" [(ngModel)]="startDate" mode="md"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+
+        <div class="input-group">
+          <ion-label class="field-label">Selesai</ion-label>
+          <div class="dt-trigger-wrap">
+            <ion-datetime-button datetime="end-date" class="custom-dt-btn"></ion-datetime-button>
+          </div>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="end-date" presentation="date" [(ngModel)]="endDate" mode="md"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <ion-label class="field-label">Lama Cuti (Otomatis)</ion-label>
+        <ion-item lines="none" class="custom-input readonly">
+          <ion-input type="number" [(ngModel)]="totalDays" readonly></ion-input>
+          <ion-note slot="end">Hari Kerja</ion-note>
+        </ion-item>
+      </div>
+
+      <div class="input-group">
+        <ion-label class="field-label">Alasan & Keterangan</ion-label>
+        <ion-item lines="none" class="custom-input textarea">
+          <ion-textarea [(ngModel)]="reason" rows="4" placeholder="Jelaskan alasan pengajuan Anda secara detail..."></ion-textarea>
+        </ion-item>
+      </div>
+
+      <div class="upload-section">
+        <div class="upload-box">
+          <div class="icon-circle">
+            <ion-icon name="cloud-upload" color="primary"></ion-icon>
+          </div>
+          <p>Lampirkan Dokumen Pendukung</p>
+          <span>Maksimal 5MB (PDF/JPG)</span>
+        </div>
+      </div>
+
+      <ion-button expand="block" class="submit-btn" (click)="submitRequest()">
+        Kirim Permintaan Cuti
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- VIEW: HISTORY -->
+  <div class="history-container" *ngIf="currentView === 'history'">
+    <div class="stats-summary animate-fadeIn">
+      <div class="sum-box">
+        <span class="val">12</span>
+        <span class="lbl">Sisa Cuti</span>
+      </div>
+      <div class="sum-box">
+        <span class="val">3</span>
+        <span class="lbl">Tahun Ini</span>
+      </div>
+    </div>
+
+    <div class="history-list-wrap">
+      <div class="history-item-new animate-slide-up" *ngFor="let item of history">
+        <div class="status-dot-wrap">
+          <div class="dot" [class]="item.statusColor"></div>
+          <div class="line"></div>
+        </div>
+        <div class="hist-content">
+          <div class="hist-header">
+            <h4>{{ item.type }}</h4>
+            <span class="hist-status" [class]="item.statusColor">{{ item.status }}</span>
+          </div>
+          <p class="hist-date">{{ item.date }}</p>
+          <p class="hist-reason" *ngIf="item.reason">{{ item.reason }}</p>
+          <div class="hist-actions" *ngIf="item.status === 'Pending'">
+            <ion-button fill="clear" size="small" color="danger">Batalkan</ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ion-toast [isOpen]="isToastOpen" [message]="toastMessage" [duration]="3000" (didDismiss)="setOpen(false)" position="top" class="custom-toast"></ion-toast>
+</ion-content>
