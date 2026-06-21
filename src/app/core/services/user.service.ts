@@ -19,7 +19,8 @@ export class UserService {
 
   updatePhoto(blob: Blob): Observable<any> {
     const formData = new FormData();
-    formData.append('photo', blob, 'profile_photo.jpg');
+    const fileName = `profile_${new Date().getTime()}.jpg`;
+    formData.append('photo', blob, fileName);
     return this.http.post(`${environment.apiUrl}/user/update-photo`, formData);
   }
 }

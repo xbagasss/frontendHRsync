@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonList, IonItem, IonLabel, IonNote, IonIcon, IonGrid, IonRow, IonCol, IonCard, IonCardContent } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonIcon, IonGrid, IonRow, IonCol } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chevronBack, timeOutline, checkmarkCircle, calendarOutline, locationOutline, logInOutline, logOutOutline, closeCircleOutline } from 'ionicons/icons';
+import { AttendanceService } from '../core/services/attendance.service';
 
 @Component({
   selector: 'app-absensi',
@@ -21,24 +22,24 @@ import { chevronBack, timeOutline, checkmarkCircle, calendarOutline, locationOut
         <div class="header-banner">
           <div class="banner-content">
             <p>Performa Kehadiran</p>
-            <h2>Mei 2026</h2>
+            <h2>{{ currentMonthName }}</h2>
             <ion-grid>
               <ion-row>
                 <ion-col size="4">
                   <div class="stat-box">
-                    <span class="val">22</span>
+                    <span class="val">{{ performance.hadir }}</span>
                     <span class="lbl">Hadir</span>
                   </div>
                 </ion-col>
                 <ion-col size="4">
                   <div class="stat-box">
-                    <span class="val">1</span>
+                    <span class="val">{{ performance.izin }}</span>
                     <span class="lbl">Izin</span>
                   </div>
                 </ion-col>
                 <ion-col size="4">
                   <div class="stat-box">
-                    <span class="val">0</span>
+                    <span class="val">{{ performance.alpa }}</span>
                     <span class="lbl">Alpa</span>
                   </div>
                 </ion-col>
@@ -159,18 +160,57 @@ import { chevronBack, timeOutline, checkmarkCircle, calendarOutline, locationOut
     .empty-state ion-icon { font-size: 18px; }
   `],
   standalone: true,
-  imports: [IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonList, IonItem, IonLabel, IonNote, IonIcon, IonGrid, IonRow, IonCol, IonCard, IonCardContent, CommonModule]
+  imports: [IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonIcon, IonGrid, IonRow, IonCol, CommonModule]
 })
-export class AbsensiPage {
-  history = [
-    { date: '21 Mei 2026', day: 'Senin', in: '08:15', out: '17:05' },
-    { date: '20 Mei 2026', day: 'Minggu', in: '-', out: '-' },
-    { date: '19 Mei 2026', day: 'Sabtu', in: '-', out: '-' },
-    { date: '18 Mei 2026', day: 'Jumat', in: '08:10', out: '17:15' },
-    { date: '17 Mei 2026', day: 'Kamis', in: '08:05', out: '17:00' },
-  ];
+export class AbsensiPage implements OnInit {
+  history: any[] = [];
+  performance: any = { hadir: 0, izin: 0, alpa: 0 };
+  currentMonthName: string = '';
+  private attendanceService = inject(AttendanceService);
 
   constructor() {
     addIcons({ chevronBack, timeOutline, checkmarkCircle, calendarOutline, locationOutline, logInOutline, logOutOutline, closeCircleOutline });
+  }
+
+  ngOnInit() {
+    this.attendanceService.getSummary().subscribe({
+      next: (res) => {
+        const data = res.data || res;
+        const apiHistory = data.history || [];
+
+        const now = new Date();
+        const currentMonth = now.getMonth();
+        const currentYear = now.getFullYear();
+
+        let countHadir = 0;
+
+        apiHistory.forEach((item: any) => {
+          const d = new Date(item.date);
+          if (d.getMonth() === currentMonth && d.getFullYear() === currentYear && item.clock_in) {
+            countHadir++;
+          }
+        });
+
+        this.performance = data.performance || { hadir: countHadir, izin: 0, alpa: 0 };
+
+        const fullMonths = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        this.currentMonthName = `${fullMonths[currentMonth]} ${currentYear}`;
+
+        // Memetakan data dari backend Laravel ke dalam format tampilan
+        this.history = apiHistory.map((item: any) => {
+          const d = new Date(item.date);
+          const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+          const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+          return {
+            date: `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`,
+            day: days[d.getDay()],
+            in: item.clock_in ? item.clock_in.substring(0, 5) : '-',
+            out: item.clock_out ? item.clock_out.substring(0, 5) : '-'
+          };
+        });
+      },
+      error: (err) => console.error('Gagal mengambil histori absen', err)
+    });
   }
 }

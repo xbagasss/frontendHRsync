@@ -15,6 +15,8 @@ export class AuthService {
   private authState = new BehaviorSubject<boolean>(false);
   private userRole = new BehaviorSubject<string | null>(null);
   private currentUser = new BehaviorSubject<any>(null);
+  private isReady = new BehaviorSubject<boolean>(false);
+  readonly isReady$ = this.isReady.asObservable();
 
   constructor() {
     this.checkToken();
@@ -36,6 +38,9 @@ export class AuthService {
       this.userRole.next(role.value);
       this.authState.next(true);
     }
+
+    // Tandai bahwa pengecekan token sudah selesai
+    this.isReady.next(true);
   }
 
   login(credentials: any): Observable<any> {
@@ -58,6 +63,10 @@ export class AuthService {
     this.userRole.next(null);
     this.currentUser.next(null);
     this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
+
+  forgotPassword(email: string): Observable<any> {
+    return this.http.post(`${environment.apiUrl}/forgot-password`, { email });
   }
 
   isAuthenticated() {

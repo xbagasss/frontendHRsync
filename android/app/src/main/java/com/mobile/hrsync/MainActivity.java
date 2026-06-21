@@ -1,4 +1,4 @@
-package com.majujaya.hris;
+package com.mobile.hrsync;
 
 import com.getcapacitor.BridgeActivity;
 

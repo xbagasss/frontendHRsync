@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.majujaya.hris',
-  appName: 'HRIS MJ',
+  appId: 'com.mobile.hrsync',
+  appName: 'HRSync',
   webDir: 'www',
   server: {
     androidScheme: 'https'

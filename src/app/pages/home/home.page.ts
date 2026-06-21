@@ -5,10 +5,11 @@ import { RouterModule } from '@angular/router';
 import { DashboardService } from 'src/app/core/services/dashboard.service';
 import { AuthService } from 'src/app/core/services/auth.service';
 import { addIcons } from 'ionicons';
-import { 
-  statsChart, shieldCheckmark, calendarClear, 
-  time, calendarOutline, wallet, timer, 
-  chevronForward, alarm, alarmOutline, grid
+import {
+  statsChart, shieldCheckmark, calendarClear,
+  time, calendarOutline, wallet, timer,
+  chevronForward, alarm, alarmOutline, grid,
+  checkmarkDoneCircle, documentText, helpBuoy
 } from 'ionicons/icons';
 
 @Component({
@@ -28,18 +29,21 @@ export class HomePage implements OnInit, OnDestroy {
   private authService = inject(AuthService);
 
   constructor() {
-    addIcons({ 
-      'stats-chart': statsChart, 
-      'shield-checkmark': shieldCheckmark, 
-      'calendar-clear': calendarClear, 
-      'time': time, 
-      'calendar-outline': calendarOutline, 
-      'wallet': wallet, 
-      'timer': timer, 
-      'chevron-forward': chevronForward, 
-      'alarm': alarm, 
+    addIcons({
+      'stats-chart': statsChart,
+      'shield-checkmark': shieldCheckmark,
+      'calendar-clear': calendarClear,
+      'time': time,
+      'calendar-outline': calendarOutline,
+      'wallet': wallet,
+      'timer': timer,
+      'chevron-forward': chevronForward,
+      'alarm': alarm,
       'alarm-outline': alarmOutline,
-      grid
+      grid,
+      'checkmark-done-circle': checkmarkDoneCircle,
+      'document-text': documentText,
+      'help-buoy': helpBuoy
     });
   }
 
@@ -50,7 +54,7 @@ export class HomePage implements OnInit, OnDestroy {
     // Langsung ambil data user dari auth state untuk konsistensi UI
     this.authService.getUser().subscribe(user => {
       if (user) {
-        if (!this.summary) this.summary = {}; 
+        if (!this.summary) this.summary = {};
         this.summary.user = user;
       }
     });
@@ -63,11 +67,11 @@ export class HomePage implements OnInit, OnDestroy {
       error: () => {
         // Jangan timpa data user jika API summary gagal
         if (!this.summary || !this.summary.user) {
-           this.summary = {
-             user: { name: 'Karyawan MJ' },
-             leave_balance: 0,
-             overtime_hours: 0
-           };
+          this.summary = {
+            user: { name: 'Karyawan HRSync' },
+            leave_balance: 0,
+            overtime_hours: 0
+          };
         }
       }
     });
@@ -90,8 +94,8 @@ export class HomePage implements OnInit, OnDestroy {
     this.currentTime = `${displayHour}:${minutes} ${ampm}`;
 
     // Format tanggal bahasa Indonesia
-    const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-    const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     this.currentDate = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
 
     // Update attendance status

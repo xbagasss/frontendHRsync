@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, LoadingController, ToastController } from '@ionic/angular';
+import { IonicModule, NavController, ToastController, LoadingController, AlertController } from '@ionic/angular';
 import { AuthService } from 'src/app/core/services/auth.service';
-import { Router } from '@angular/router';
 import { addIcons } from 'ionicons';
-import { personCircle, mailOutline, lockClosedOutline } from 'ionicons/icons';
+import { mailOutline, lockClosedOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-login',
@@ -16,43 +15,62 @@ import { personCircle, mailOutline, lockClosedOutline } from 'ionicons/icons';
 })
 export class LoginPage {
   credentials = { email: '', password: '' };
-  
+  isLoggingIn = false;
+
   private authService = inject(AuthService);
-  private router = inject(Router);
-  private loadingCtrl = inject(LoadingController);
+  private navCtrl = inject(NavController);
   private toastCtrl = inject(ToastController);
+  private loadingCtrl = inject(LoadingController);
+  private alertCtrl = inject(AlertController);
 
   constructor() {
-    // Daftarkan Icon yang pasti ada
-    addIcons({ personCircle, mailOutline, lockClosedOutline });
+    addIcons({ mailOutline, lockClosedOutline });
   }
 
   async onLogin() {
     if (!this.credentials.email || !this.credentials.password) {
-      this.showToast('Lengkapi data login Anda', 'warning');
+      this.showToast('Mohon isi email dan password Anda.', 'warning');
       return;
     }
 
+    this.isLoggingIn = true;
     const loading = await this.loadingCtrl.create({
-      message: 'Mengecek Data...',
-      spinner: 'crescent'
+      message: 'Masuk...',
+      spinner: 'circles'
     });
     await loading.present();
 
     this.authService.login(this.credentials).subscribe({
-      next: (res) => {
+      next: () => {
+        this.isLoggingIn = false;
         loading.dismiss();
-        this.router.navigateByUrl('/home', { replaceUrl: true });
+        this.navCtrl.navigateRoot('/home');
       },
       error: (err) => {
+        this.isLoggingIn = false;
         loading.dismiss();
-        this.showToast('Email/Password salah. Pastikan server web aktif.', 'danger');
+        this.showToast('Gagal masuk. Periksa email dan password.', 'danger');
       }
     });
   }
 
+  goToForgot() {
+    this.navCtrl.navigateForward('/forgot-password');
+  }
+
+  async goToRegister() {
+    const phoneNumber = '6285773301440'; // Nomor Sales B2B / Admin
+    const message = encodeURIComponent('Halo tim Sales HRSync, saya tertarik untuk mendaftarkan perusahaan saya dan melihat demo aplikasi.');
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+  }
+
   async showToast(msg: string, color: string) {
-    const toast = await this.toastCtrl.create({ message: msg, duration: 2000, color });
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 2500,
+      color,
+      position: 'top'
+    });
     toast.present();
   }
 }

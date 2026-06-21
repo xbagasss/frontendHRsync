@@ -1,13 +1,17 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar style="--background: #ffffff; padding: 16px 20px 12px; box-shadow: 0 1px 0 #f1f5f9;">
+  <ion-toolbar
+    style="--background: #ffffff; padding: calc(env(safe-area-inset-top) + 16px) 20px 12px; box-shadow: 0 1px 0 #f1f5f9;">
     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
       <!-- Brand Logo -->
       <div style="display: flex; align-items: center; gap: 12px;">
-        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.3);">
-          <span style="font-weight: 900; font-size: 14px; color: white; letter-spacing: -0.5px;">MJ</span>
+        <div
+          style="width: 42px; height: 42px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.3);">
+          <span style="font-weight: 900; font-size: 14px; color: white; letter-spacing: -0.5px;">HR</span>
         </div>
         <div>
-          <p style="color: #94a3b8; font-size: 10px; font-weight: 800; margin: 0; text-transform: uppercase; letter-spacing: 0.18em;">Portal HRIS MJ</p>
+          <p
+            style="color: #94a3b8; font-size: 10px; font-weight: 800; margin: 0; text-transform: uppercase; letter-spacing: 0.18em;">
+            Portal HRSync</p>
           <h2 style="color: #0f172a; font-weight: 800; font-size: 17px; margin: 0; letter-spacing: -0.03em;">
             Halo, {{ summary?.user?.name ?? 'Karyawan' }}! 👋
           </h2>
@@ -15,10 +19,15 @@
       </div>
       <!-- Avatar -->
       <div [routerLink]="['/profile']" style="position: relative; cursor: pointer;">
-        <div style="width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 8px rgba(37,99,235,0.25);">
-          <img [src]="summary?.user?.employee?.photo ? 'http://127.0.0.1:8000/storage/' + summary.user.employee.photo : (summary?.user?.avatar_url || 'https://ui-avatars.com/api/?name=' + summary?.user?.name + '&background=random')" style="border-radius: 50%; width: 100%; height: 100%; object-fit: cover;" />
+        <div
+          style="width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 4px 8px rgba(37,99,235,0.25);">
+          <div
+            style="width: 100%; height: 100%; border-radius: 50%; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;">
+            {{ (summary?.user?.name || 'SA').substring(0, 2).toUpperCase() }}
+          </div>
         </div>
-        <span style="position: absolute; bottom: 1px; right: 1px; width: 10px; height: 10px; background: #10b981; border-radius: 50%; border: 2px solid white;"></span>
+        <span
+          style="position: absolute; bottom: 1px; right: 1px; width: 10px; height: 10px; background: #10b981; border-radius: 50%; border: 2px solid white;"></span>
       </div>
     </div>
   </ion-toolbar>
@@ -28,33 +37,48 @@
   <div style="padding: 20px 20px 120px; background: #f8fafc; min-height: 100%;">
 
     <!-- Date Banner -->
-    <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 16px; padding: 14px 18px; margin-bottom: 24px; border: 1px solid #bfdbfe; display: flex; justify-content: space-between; align-items: center;">
+    <div
+      style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 16px; padding: 14px 18px; margin-bottom: 24px; border: 1px solid #bfdbfe; display: flex; justify-content: space-between; align-items: center;">
       <div>
-        <p style="margin: 0; color: #2563eb; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;">Ringkasan Data Terkini</p>
+        <p
+          style="margin: 0; color: #2563eb; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;">
+          Ringkasan Data Terkini</p>
         <p style="margin: 4px 0 0; color: #1e40af; font-size: 13px; font-weight: 600;">{{ currentDate }}</p>
       </div>
       <ion-icon name="stats-chart" style="font-size: 28px; color: #3b82f6; opacity: 0.7;"></ion-icon>
     </div>
 
     <!-- Hero Attendance Card -->
-    <div style="background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%); border-radius: 28px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.45); position: relative; overflow: hidden;">
+    <div
+      style="background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%); border-radius: 28px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.45); position: relative; overflow: hidden;">
       <!-- Decorative circles -->
-      <div style="position: absolute; right: -30px; top: -30px; width: 130px; height: 130px; background: rgba(255,255,255,0.08); border-radius: 50%;"></div>
-      <div style="position: absolute; right: 40px; bottom: -40px; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
-      
+      <div
+        style="position: absolute; right: -30px; top: -30px; width: 130px; height: 130px; background: rgba(255,255,255,0.08); border-radius: 50%;">
+      </div>
+      <div
+        style="position: absolute; right: 40px; bottom: -40px; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%;">
+      </div>
+
       <div style="position: relative; z-index: 10;">
         <!-- Status badge -->
-        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 5px 12px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.2);">
+        <div
+          style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 5px 12px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.2);">
           <ion-icon name="shield-checkmark" style="color: #86efac; font-size: 14px;"></ion-icon>
-          <span style="color: rgba(255,255,255,0.95); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">Status Harian • Aktif</span>
+          <span
+            style="color: rgba(255,255,255,0.95); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">Status
+            Harian • Aktif</span>
         </div>
-        
+
         <!-- Live clock -->
-        <h3 style="color: white; font-weight: 900; font-size: 46px; margin: 0 0 4px 0; letter-spacing: -2px; line-height: 1;">{{ currentTime }}</h3>
-        <p style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; margin: 0 0 24px 0;">{{ attendanceStatus }}</p>
+        <h3
+          style="color: white; font-weight: 900; font-size: 46px; margin: 0 0 4px 0; letter-spacing: -2px; line-height: 1;">
+          {{ currentTime }}</h3>
+        <p style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; margin: 0 0 24px 0;">{{
+          attendanceStatus }}</p>
 
         <!-- CTA Button -->
-        <button [routerLink]="['/attendance']" style="background: white; color: #1d4ed8; width: 100%; padding: 16px; border-radius: 16px; font-weight: 800; border: none; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <button [routerLink]="['/attendance']"
+          style="background: white; color: #1d4ed8; width: 100%; padding: 16px; border-radius: 16px; font-weight: 800; border: none; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
           <ion-icon name="alarm-outline" style="font-size: 20px;"></ion-icon>
           Buka Monitor Absensi
         </button>
@@ -62,65 +86,70 @@
     </div>
 
     <!-- Quick Stats (Synced with Web Dashboard) -->
-    <p style="font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.18em; margin: 0 4px 14px; padding-left: 4px;">Statistik Saya</p>
+    <p
+      style="font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.18em; margin: 0 4px 14px; padding-left: 4px;">
+      Statistik Saya</p>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px;">
 
       <!-- Remaining Leave -->
-      <div style="background: white; border-radius: 22px; padding: 20px; border: 1.5px solid #f1f5f9; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-        <div style="width: 44px; height: 44px; background: #eff6ff; color: #2563eb; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+      <div
+        style="background: white; border-radius: 22px; padding: 20px; border: 1.5px solid #f1f5f9; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+        <div
+          style="width: 44px; height: 44px; background: #eff6ff; color: #2563eb; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
           <ion-icon name="calendar-clear" style="font-size: 22px;"></ion-icon>
         </div>
-        <h4 style="font-weight: 900; color: #0f172a; font-size: 24px; margin: 0; letter-spacing: -0.5px;">{{ summary?.leave_balance ?? 14 }}</h4>
-        <p style="color: #64748b; font-size: 10px; font-weight: 800; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 0.08em;">Sisa Cuti</p>
+        <h4 style="font-weight: 900; color: #0f172a; font-size: 24px; margin: 0; letter-spacing: -0.5px;">{{
+          summary?.leave_balance ?? 14 }}</h4>
+        <p
+          style="color: #64748b; font-size: 10px; font-weight: 800; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 0.08em;">
+          Sisa Cuti</p>
       </div>
 
       <!-- Overtime Hours -->
-      <div style="background: white; border-radius: 22px; padding: 20px; border: 1.5px solid #f1f5f9; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-        <div style="width: 44px; height: 44px; background: #fff1f2; color: #e11d48; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+      <div
+        style="background: white; border-radius: 22px; padding: 20px; border: 1.5px solid #f1f5f9; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+        <div
+          style="width: 44px; height: 44px; background: #fff1f2; color: #e11d48; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
           <ion-icon name="time" style="font-size: 22px;"></ion-icon>
         </div>
-        <h4 style="font-weight: 900; color: #0f172a; font-size: 24px; margin: 0; letter-spacing: -0.5px;">{{ summary?.overtime_hours ?? 4.5 }}<span style="font-size: 14px; font-weight: 700; color: #94a3b8;"> hrs</span></h4>
-        <p style="color: #64748b; font-size: 10px; font-weight: 800; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 0.08em;">Jam Lembur</p>
+        <h4 style="font-weight: 900; color: #0f172a; font-size: 24px; margin: 0; letter-spacing: -0.5px;">{{
+          summary?.overtime_hours ?? 4.5 }}<span style="font-size: 14px; font-weight: 700; color: #94a3b8;"> hrs</span>
+        </h4>
+        <p
+          style="color: #64748b; font-size: 10px; font-weight: 800; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 0.08em;">
+          Jam Lembur</p>
       </div>
 
     </div>
 
     <!-- Operation Access (Synced with Web Sidebar) -->
-    <p style="font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.18em; margin: 0 4px 14px; padding-left: 4px;">Akses Operasional</p>
+    <p
+      style="font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.18em; margin: 0 4px 14px; padding-left: 4px;">
+      Akses Operasional</p>
     <div style="display: flex; flex-direction: column; gap: 10px;">
 
-      <!-- Attendance Monitor -->
-      <div [routerLink]="['/attendance']" style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer; transition: all 0.2s ease;">
+      <!-- Attendance History -->
+      <div [routerLink]="['/absensi']"
+        style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer; transition: all 0.2s ease;">
         <div style="display: flex; align-items: center; gap: 16px;">
-          <div style="width: 46px; height: 46px; background: #eff6ff; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2563eb;">
-            <ion-icon name="alarm" style="font-size: 22px;"></ion-icon>
-          </div>
-          <div>
-            <span style="font-weight: 700; color: #1e293b; font-size: 15px; display: block;">Monitor Absensi</span>
-            <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Rekap kehadiran harian</span>
-          </div>
-        </div>
-        <ion-icon name="chevron-forward" style="color: #cbd5e1; font-size: 18px;"></ion-icon>
-      </div>
-
-      <!-- Leave Management -->
-      <div [routerLink]="['/leave']" style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer;">
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <div style="width: 46px; height: 46px; background: #f0fdf4; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #16a34a;">
+          <div
+            style="width: 46px; height: 46px; background: #eef2ff; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #4f46e5;">
             <ion-icon name="calendar-outline" style="font-size: 22px;"></ion-icon>
           </div>
           <div>
-            <span style="font-weight: 700; color: #1e293b; font-size: 15px; display: block;">Manajemen Cuti</span>
-            <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Pengajuan &amp; status cuti</span>
+            <span style="font-weight: 700; color: #1e293b; font-size: 15px; display: block;">Riwayat Absen</span>
+            <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Pantau rekap kehadiran harian</span>
           </div>
         </div>
         <ion-icon name="chevron-forward" style="color: #cbd5e1; font-size: 18px;"></ion-icon>
       </div>
 
       <!-- Overtime Manage -->
-      <div [routerLink]="['/overtime']" style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer;">
+      <div [routerLink]="['/overtime']"
+        style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer;">
         <div style="display: flex; align-items: center; gap: 16px;">
-          <div style="width: 46px; height: 46px; background: #fff7ed; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #ea580c;">
+          <div
+            style="width: 46px; height: 46px; background: #fff7ed; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #ea580c;">
             <ion-icon name="timer" style="font-size: 22px;"></ion-icon>
           </div>
           <div>
@@ -131,15 +160,21 @@
         <ion-icon name="chevron-forward" style="color: #cbd5e1; font-size: 18px;"></ion-icon>
       </div>
 
-      <!-- Payroll System -->
-      <div [routerLink]="['/salary']" style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer;">
+
+
+      <!-- Help Center -->
+      <div [routerLink]="['/help']"
+        style="background: white; border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #f1f5f9; box-shadow: 0 2px 8px rgba(0,0,0,0.03); cursor: pointer; transition: all 0.2s ease;">
         <div style="display: flex; align-items: center; gap: 16px;">
-          <div style="width: 46px; height: 46px; background: #f8fafc; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #475569;">
-            <ion-icon name="wallet" style="font-size: 22px;"></ion-icon>
+          <div
+            style="width: 46px; height: 46px; background: #fdf4ff; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #d946ef;">
+            <ion-icon name="help-buoy" style="font-size: 22px;"></ion-icon>
           </div>
           <div>
-            <span style="font-weight: 700; color: #1e293b; font-size: 15px; display: block;">Sistem Penggajian</span>
-            <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Slip gaji &amp; riwayat bayar</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-weight: 700; color: #1e293b; font-size: 15px; display: block;">Pusat Bantuan</span>
+            </div>
+            <span style="color: #94a3b8; font-size: 12px; font-weight: 500;">Panduan aplikasi &amp; HR</span>
           </div>
         </div>
         <ion-icon name="chevron-forward" style="color: #cbd5e1; font-size: 18px;"></ion-icon>

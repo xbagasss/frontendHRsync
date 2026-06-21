@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonAvatar, IonButton, IonIcon, IonLabel, IonBadge, IonText, IonGrid, IonRow, IonCol, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonToast } from '@ionic/angular/standalone';
+import { AlertController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { HttpClient } from '@angular/common/http';
 import { home, calendar, documentText, time, person, location, statsChart, chevronForward, batteryFull, wifi, cellular, timerOutline } from 'ionicons/icons';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Geolocation } from '@capacitor/geolocation';
+import { environment } from '../../environments/environment';
+import { App } from '@capacitor/app';
 
 @Component({
   selector: 'app-home',
@@ -21,9 +23,8 @@ export class HomePage implements OnInit {
   checkOutTime: string = '--:--';
   toastMessage: string = '';
   isToastOpen: boolean = false;
-  lastSelfie: string | undefined;
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private alertCtrl: AlertController) {
     addIcons({ home, calendar, documentText, time, person, location, statsChart, chevronForward, batteryFull, wifi, cellular, timerOutline });
   }
 
@@ -40,22 +41,20 @@ export class HomePage implements OnInit {
 
   async handleAbsen() {
     try {
+      // 0. Minta Izin
+      const permStatus = await Geolocation.checkPermissions();
+      if (permStatus.location !== 'granted') {
+        await Geolocation.requestPermissions();
+      }
+
       // 1. Ambil Lokasi
-      const coordinates = await Geolocation.getCurrentPosition();
+      const coordinates = await Geolocation.getCurrentPosition({
+        enableHighAccuracy: true,
+        timeout: 15000
+      });
       const lat = coordinates.coords.latitude;
       const lng = coordinates.coords.longitude;
 
-      // 2. Ambil Selfie
-      const image = await Camera.getPhoto({
-        quality: 90,
-        allowEditing: false,
-        resultType: CameraResultType.Base64,
-        source: CameraSource.Camera,
-        direction: 'front' as any // Use front camera for selfie
-      });
-
-      const photoBase64 = image.base64String;
-      this.lastSelfie = photoBase64;
       const now = new Date();
       const timeString = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
 
@@ -64,22 +63,41 @@ export class HomePage implements OnInit {
         this.isCheckedIn = true;
         this.checkInTime = timeString;
         this.saveToStorage();
-        this.sendToWebAdmin('Check-in', lat, lng, photoBase64);
-        this.toastMessage = 'Berhasil Absen Masuk dengan Selfie!';
+        this.sendToWebAdmin('Check-in', lat, lng, undefined);
+        this.toastMessage = 'Berhasil Absen Masuk!';
       } else if (!this.isCheckedOut) {
         // Logika Absen Pulang
         this.isCheckedOut = true;
         this.checkOutTime = timeString;
         this.saveToStorage();
-        this.sendToWebAdmin('Check-out', lat, lng, photoBase64);
-        this.toastMessage = 'Berhasil Absen Pulang dengan Selfie!';
+        this.sendToWebAdmin('Check-out', lat, lng, undefined);
+        this.toastMessage = 'Berhasil Absen Pulang!';
       }
-      
+
       this.isToastOpen = true;
     } catch (error) {
       console.error('Absen gagal:', error);
-      this.toastMessage = 'Gagal melakukan absen. Pastikan GPS dan Kamera aktif.';
-      this.isToastOpen = true;
+
+      // Tampilkan popup peringatan alih-alih toast kecil
+      const alert = await this.alertCtrl.create({
+        header: '📍 Lokasi Mati',
+        message: 'Gagal mendeteksi lokasi. Tolong buka Pengaturan lalu nyalakan Izin Lokasi dan pastikan GPS Anda aktif.',
+        buttons: [
+          {
+            text: 'Nanti',
+            role: 'cancel'
+          },
+          {
+            text: 'Buka Pengaturan',
+            handler: () => {
+              if (App && (App as any).openAppSettings) {
+                (App as any).openAppSettings();
+              }
+            }
+          }
+        ]
+      });
+      await alert.present();
     }
   }
 
@@ -91,9 +109,9 @@ export class HomePage implements OnInit {
       long: lng,
       photo: photo
     };
-    
+
     // Catatan: Di aplikasi nyata, tambahkan header Authorization Bearer token
-    this.http.post('http://localhost:8000/api' + endpoint, payload).subscribe({
+    this.http.post(environment.apiUrl + endpoint, payload).subscribe({
       next: (res) => console.log('Data tersinkron ke Web Admin:', res),
       error: (err) => console.error('Gagal kirim ke Web (Cek CORS/Server/Auth):', err)
     });

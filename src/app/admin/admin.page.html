@@ -2,8 +2,8 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="logo-section">
-      <img src="https://api.dicebear.com/7.x/initials/svg?seed=MJ&backgroundColor=0052cc" alt="Logo">
-      <h1>HRIS Admin</h1>
+      <img src="https://api.dicebear.com/7.x/initials/svg?seed=HRSync&backgroundColor=0052cc" alt="Logo">
+      <h1>HRSync Admin</h1>
     </div>
 
     <nav class="sidebar-nav">
@@ -62,7 +62,8 @@
     <header class="top-header">
       <div class="search-bar">
         <ion-icon name="search"></ion-icon>
-        <input type="text" [placeholder]="currentView === 'finance' ? 'Cari transaksi...' : 'Cari data karyawan, laporan...'">
+        <input type="text"
+          [placeholder]="currentView === 'finance' ? 'Cari transaksi...' : 'Cari data karyawan, laporan...'">
       </div>
       <div class="user-actions">
         <ion-button fill="clear" color="dark">
@@ -83,7 +84,7 @@
 
     <ion-content>
       <div class="dashboard-body">
-        
+
         <!-- DASHBOARD VIEW -->
         <ng-container *ngIf="currentView === 'dashboard'">
           <ion-grid>
@@ -256,8 +257,8 @@
                   </ion-card-header>
                   <ion-card-content>
                     <div *ngIf="recentTransactions.length === 0" style="text-align: center; padding: 40px 0;">
-                       <ion-icon name="document-text-outline" style="font-size: 48px; color: #cbd5e1;"></ion-icon>
-                       <p style="color: #94a3b8; font-weight: 500;">Belum ada transaksi tercatat</p>
+                      <ion-icon name="document-text-outline" style="font-size: 48px; color: #cbd5e1;"></ion-icon>
+                      <p style="color: #94a3b8; font-weight: 500;">Belum ada transaksi tercatat</p>
                     </div>
                     <table class="custom-table" *ngIf="recentTransactions.length > 0">
                       <thead>
@@ -384,7 +385,8 @@
                             </ion-badge>
                           </td>
                           <td>
-                            <ion-button *ngIf="so.status === 'draft'" fill="outline" size="small" color="primary" (click)="confirmSalesOrder(so.id)">
+                            <ion-button *ngIf="so.status === 'draft'" fill="outline" size="small" color="primary"
+                              (click)="confirmSalesOrder(so.id)">
                               Konfirmasi
                             </ion-button>
                           </td>
@@ -425,10 +427,12 @@
                           <td>{{ leave.start_date }} - {{ leave.end_date }}</td>
                           <td>{{ leave.reason }}</td>
                           <td>
-                            <ion-button fill="solid" size="small" color="success" (click)="processApproval('leave', leave.id, 'approved')">
+                            <ion-button fill="solid" size="small" color="success"
+                              (click)="processApproval('leave', leave.id, 'approved')">
                               Setuju
                             </ion-button>
-                            <ion-button fill="outline" size="small" color="danger" (click)="processApproval('leave', leave.id, 'rejected')">
+                            <ion-button fill="outline" size="small" color="danger"
+                              (click)="processApproval('leave', leave.id, 'rejected')">
                               Tolak
                             </ion-button>
                           </td>
@@ -489,7 +493,8 @@
                           <td>{{ entry.journal?.description }}</td>
                           <td>
                             <span [style.color]="entry.debit > 0 ? '#10b981' : '#ef4444'" style="font-weight: 700;">
-                              {{ entry.debit > 0 ? '+' : '-' }} Rp {{ (entry.debit > 0 ? entry.debit : entry.credit) | number }}
+                              {{ entry.debit > 0 ? '+' : '-' }} Rp {{ (entry.debit > 0 ? entry.debit : entry.credit) |
+                              number }}
                             </span>
                           </td>
                         </tr>

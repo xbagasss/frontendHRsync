@@ -17,11 +17,10 @@ import { mailOutline, lockClosedOutline, fingerPrintOutline, eyeOutline, eyeOffO
 
         <div class="login-card">
           <div class="header">
-            <div class="logo-wrap">
-              <img src="https://api.dicebear.com/7.x/initials/svg?seed=MJ&backgroundColor=0052cc" alt="Logo">
+            <div class="logo-wrap" style="width: 100px; height: 100px; padding: 0; box-shadow: 0 10px 25px rgba(0, 82, 204, 0.15);">
+              <img src="assets/icon/logo.png" alt="Logo" style="width: 100%; height: 100%; border-radius: 20px; object-fit: cover;">
             </div>
-            <h1>PT Maju Jaya</h1>
-            <p>Sistem Informasi Sumber Daya Manusia</p>
+            <p style="margin-top: 15px;">Sistem Informasi Sumber Daya Manusia</p>
           </div>
 
           <div class="form-section">
@@ -167,11 +166,11 @@ export class LoginPage {
     }
 
     this.isLoading = true;
-    
+
     // Simulasi Verifikasi Akun
     setTimeout(() => {
       this.isLoading = false;
-      
+
       if (this.email === 'karyawan@majujaya.com' && this.password === 'maju2026') {
         this.router.navigate(['/home']);
       } else {
